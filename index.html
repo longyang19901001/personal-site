@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="焦龙洋，Java 后端开发工程师。项目涵盖支付收单、数据服务和大型业务系统。">
+<meta name="theme-color" content="#f8f5ee">
+<title>焦龙洋 · Java 后端开发工程师</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f5ee;
+  --ink: #22231f;
+  --muted: #5f6055;
+  --line: #d9d4c8;
+  --accent: #a23521;
+  --dark: #242a25;
+  --serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 var(--sans); }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.wrap { width: min(1100px, calc(100% - 64px)); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--line); }
+.top-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font: 700 24px/1 var(--serif); text-decoration: none; }
+nav { display: flex; gap: clamp(14px, 3vw, 34px); font-size: 14px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, .back:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 6vw, 86px); align-items: stretch; padding-block: clamp(58px, 8vw, 112px); }
+.hero-copy { align-self: center; }
+.role, .label { font-size: 13px; font-weight: 700; color: var(--accent); }
+h1 { font: 800 clamp(58px, 10vw, 118px)/1.12 var(--serif); letter-spacing: .025em; margin: 12px 0 23px; }
+.intro { color: var(--muted); max-width: 36em; }
+.button { display: inline-block; margin-top: 28px; padding: 11px 20px; background: var(--accent); color: white; text-decoration: none; font-weight: 650; border-radius: 4px; }
+.button:hover { background: #7e281a; }
+.hero-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 330px;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(24px, 4vw, 44px);
+  color: #fff9e9;
+  background: #a83925;
+  background-image: linear-gradient(140deg, #83301f, #aa3924 62%, #b64a2b);
+}
+.hero-panel::before, .hero-panel::after { content: ""; position: absolute; z-index: -1; aspect-ratio: 1; border: 1px solid #fff5db45; transform: rotate(45deg); pointer-events: none; }
+.hero-panel::before { width: 88%; top: -45%; right: -15%; }
+.hero-panel::after { width: 108%; top: -50%; right: -26%; }
+.panel-mark { position: absolute; top: 20px; right: 29px; font: 700 clamp(90px, 17vw, 210px)/1 var(--serif); color: #fff5db20; z-index: -1; }
+.years { display: block; font: 500 clamp(66px, 8vw, 102px)/.95 Georgia, serif; letter-spacing: -.045em; margin-bottom: 12px; }
+.panel-caption { font-size: 15px; }
+.section { border-top: 1px solid var(--line); padding-block: clamp(45px, 6vw, 78px); scroll-margin-top: 16px; }
+.section-title { font: 750 clamp(34px, 5vw, 55px)/1.2 var(--serif); margin-bottom: 28px; }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.project { display: flex; flex-direction: column; padding: clamp(20px, 3vw, 32px); background: #fffdf7; border: 1px solid var(--line); }
+.project h3 { font-size: clamp(20px, 3vw, 26px); line-height: 1.4; margin: 5px 0 12px; }
+.project p { color: var(--muted); }
+.project .work { margin-top: 16px; font-size: 14px; }
+.project .work strong { color: var(--ink); }
+.project.featured { background: var(--dark); border-color: var(--dark); color: #fff9e9; }
+.project.featured .label { color: #ffc0a7; }
+.project.featured p { color: #dfdfd0; }
+.project.featured .work strong { color: #fff9e9; }
+.more { margin-top: 16px; border: 1px solid var(--line); background: #fffdf7; }
+.more summary { cursor: pointer; font-weight: 700; padding: 15px 20px; }
+.more summary:hover { color: var(--accent); }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; list-style: none; padding: 5px 20px 20px; }
+.more-grid h3 { font-size: 16px; margin-bottom: 3px; }
+.more-grid p { font-size: 14px; color: var(--muted); }
+.split { display: grid; grid-template-columns: .65fr 1.35fr; gap: 28px; }
+.split .section-title { margin-bottom: 0; }
+.entries { list-style: none; padding: 0; }
+.entries li, .skills > div { display: grid; grid-template-columns: 175px minmax(0, 1fr); column-gap: 18px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.entries li:first-child, .skills > div:first-child { padding-top: 4px; }
+.entries li:last-child, .skills > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.entries p, .skills dd { color: var(--muted); }
+.skills dt { font-weight: 700; }
+.foot { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; }
+.foot .wrap { display: flex; justify-content: space-between; gap: 16px; }
+.back { text-decoration: none; }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 36px); }
+  .top-inner { min-height: 62px; gap: 12px; }
+  .brand { font-size: 20px; }
+  .hero, .split { grid-template-columns: 1fr; }
+  .hero { gap: 32px; }
+  .hero-panel { min-height: 206px; }
+  .panel-mark { font-size: 105px; }
+}
+@media (max-width: 510px) {
+  .projects, .more-grid { grid-template-columns: 1fr; }
+  .entries li, .skills > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top">焦龙洋</a>
+    <nav aria-label="页面导航">
+      <a href="#projects">项目</a>
+      <a href="#experience">经历</a>
+      <a href="#skills">技能</a>
+      <a href="#education">教育</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-copy">
+      <p class="role">Java 后端开发工程师</p>
+      <h1 id="name">焦龙洋</h1>
+      <p class="intro">我主要做 Java 后端开发，参与过支付收单、数据服务和大型业务系统的建设。工作覆盖需求分析、方案设计、核心功能开发与上线，也负责过任务拆解、研发协调和线上故障处理。</p>
+      <a class="button" href="#projects">查看项目 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-panel">
+      <span class="panel-mark" aria-hidden="true">焦</span>
+      <p class="panel-caption"><span class="years">10 年</span>工作经验</p>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <h2 class="section-title" id="projects-title">项目经历</h2>
+    <div class="projects">
+      <article class="project featured">
+        <span class="label">数据服务</span>
+        <h3>中体彩数据服务平台</h3>
+        <p>整合乐透、传统足球和竞彩赛事的期次、赛程、赔率及开奖结果，为运营系统提供统一的数据服务。</p>
+        <p class="work"><strong>负责工作</strong>　数据库表设计、核心开发与优化，带领团队处理线上紧急问题。</p>
+      </article>
+      <article class="project featured">
+        <span class="label">业务运营</span>
+        <h3>中体彩互联网彩票销售系统</h3>
+        <p>面向运营人员的管理平台，覆盖营销活动、订单、会员、资金调拨、报表与业务监控。</p>
+        <p class="work"><strong>负责工作</strong>　分析需求、按模块拆分任务、编写核心代码，指导新员工和外包人员。</p>
+      </article>
+      <article class="project">
+        <span class="label">销售与物流</span>
+        <h3>POS 机跟单系统</h3>
+        <p>串联销售线索分发、订单跟进、退货和物流，并对接拉卡拉查询 POS 机开通与刷卡情况。</p>
+        <p class="work"><strong>负责工作</strong>　需求分析、开发方案制定、系统设计、开发与部署。</p>
+      </article>
+      <article class="project">
+        <span class="label">跨境支付</span>
+        <h3>某海外支付系统</h3>
+        <p>集成商户、账户、交易、路由、渠道和对账信息，为商户提供多币种代收、代付。</p>
+        <p class="work"><strong>负责工作</strong>　维护后续开发并处理线上紧急问题。</p>
+      </article>
+    </div>
+    <details class="more">
+      <summary>查看其他项目</summary>
+      <ul class="more-grid">
+        <li><h3>数字货币收单系统</h3><p>为商户提供 POS 收款和数字货币代收、代付。负责制定开发方案、分配任务并参与核心开发。</p></li>
+        <li><h3>泰康人寿网电销售管理系统</h3><p>支持保险网络销售和电话销售线索管理，参与核心开发和系统优化。</p></li>
+        <li><h3>中国农业银行征信管理系统</h3><p>展示个人和企业征信信息，为信贷提供数据支持。负责需求拆解、核心系统设计与编码。</p></li>
+        <li><h3>国家电网 SG186</h3><p>参与国家电网企业信息化项目，负责需求编写、开发计划制定、开发、单元测试与发布。</p></li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="section split" id="experience" aria-labelledby="experience-title">
+    <h2 class="section-title" id="experience-title">工作经历</h2>
+    <ol class="entries">
+      <li><span class="date">2022.09 – 2024.08</span><strong>河南银弘科技有限公司</strong></li>
+      <li><span class="date">2021.04 – 2022.08</span><strong>北京链生科技有限公司</strong></li>
+      <li><span class="date">2015.08 – 2021.01</span><strong>中体彩彩票运营管理有限公司</strong></li>
+      <li><span class="date">2015.03 – 2015.08</span><strong>北京文思海辉金信软件有限公司</strong></li>
+      <li><span class="date">2012.03 – 2014.10</span><strong>软通动力信息技术（集团）有限公司</strong></li>
+    </ol>
+  </section>
+
+  <section class="section split" id="skills" aria-labelledby="skills-title">
+    <h2 class="section-title" id="skills-title">技术栈</h2>
+    <dl class="skills">
+      <div><dt>Java 后端</dt><dd>Spring、Spring MVC、Spring Cloud、MyBatis、Hibernate、WebService</dd></div>
+      <div><dt>数据库与搜索</dt><dd>MySQL、Oracle、SQL Server、Sybase、GBase、Redis、Elasticsearch</dd></div>
+      <div><dt>服务治理与消息</dt><dd>Dubbo、ZooKeeper、RabbitMQ、ActiveMQ</dd></div>
+      <div><dt>构建与部署</dt><dd>Maven、Jenkins、Linux</dd></div>
+    </dl>
+  </section>
+
+  <section class="section split" id="education" aria-labelledby="education-title">
+    <h2 class="section-title" id="education-title">教育背景</h2>
+    <ul class="entries">
+      <li><span class="date">2020 年开始</span><div><strong>郑州大学</strong><p>行政管理 · 本科阶段</p></div></li>
+      <li><span class="date">2018 – 2020</span><div><strong>国家开放大学</strong><p>计算机信息管理 · 专科</p></div></li>
+    </ul>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap"><span>焦龙洋 · Java 后端开发工程师</span><a class="back" href="#top">返回顶部 ↑</a></div>
+</footer>
+</body>
+</html>
